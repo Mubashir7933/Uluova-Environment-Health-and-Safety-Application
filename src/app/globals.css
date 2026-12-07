@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* ULUOVA EHS dark theme, modelled on the dashboard concept in the PDF. */
+@theme inline {
+  --color-canvas: #0b0d10;
+  --color-sidebar: #0e1116;
+  --color-header: #0f1b2d;
+  --color-panel: #12161c;
+  --color-track: #1e242c;
+  --color-line: #222a33;
+  --color-ink: #e6e9ee;
+  --color-muted: #9aa4b2;
+  --color-faint: #6b7583;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
