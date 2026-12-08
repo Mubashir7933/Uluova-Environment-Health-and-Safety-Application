@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Bell, Plus } from "lucide-react";
 
 interface TopbarProps {
@@ -8,11 +9,20 @@ interface TopbarProps {
 export function Topbar({ title, subtitle }: TopbarProps) {
   return (
     <header className="flex items-center justify-between gap-4 border-b border-line bg-header px-6 py-4">
-      <div>
-        <h1 className="text-lg font-semibold text-ink">{title}</h1>
-        <p className="text-xs text-muted">{subtitle}</p>
+      <div className="flex min-w-0 items-center gap-4">
+        <Image
+          src="/brand/uluova-logo-white.png"
+          alt="ULUOVA"
+          width={500}
+          height={140}
+          className="h-auto w-24 shrink-0 lg:hidden"
+        />
+        <div className="min-w-0">
+          <h1 className="truncate text-lg font-semibold text-ink">{title}</h1>
+          <p className="truncate text-xs text-muted">{subtitle}</p>
+        </div>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         <button
           type="button"
           className="hidden items-center gap-2 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-500 sm:flex"

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -71,15 +72,17 @@ export function Sidebar() {
 
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r border-line bg-sidebar lg:flex">
-      <div className="flex items-center gap-3 px-5 py-5">
-        <div className="grid size-9 place-items-center rounded-lg bg-blue-600 text-white">
-          <ShieldCheck className="size-5" aria-hidden />
-        </div>
-        <div>
-          <p className="text-sm font-semibold tracking-wide text-ink">ULUOVA EHS</p>
-          <p className="text-[10px] uppercase tracking-[0.18em] text-faint">Yönetim Sistemi</p>
-        </div>
-      </div>
+      <Link href="/" className="block px-5 pb-4 pt-6" aria-label="ULUOVA EHS — Yönetim Paneli">
+        <Image
+          src="/brand/uluova-logo-white.png"
+          alt="ULUOVA"
+          width={500}
+          height={140}
+          preload
+          className="h-auto w-40"
+        />
+        <p className="mt-2 pl-0.5 text-[10px] uppercase tracking-[0.18em] text-faint">EHS · Yönetim Sistemi</p>
+      </Link>
 
       <nav className="flex-1 space-y-5 overflow-y-auto px-3 pb-6">
         {groups.map((g) => (
