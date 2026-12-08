@@ -10,14 +10,14 @@ import { AddDepartmentForm, AddLocationForm } from "./forms";
 const typeIcon: Record<LocationType, typeof Building2> = {
   OFIS: Building2,
   MERKEZ: Factory,
-  MADEN_OCAGI: Mountain,
+  TAS_OCAGI: Mountain,
   SANTIYE: HardHat,
 };
 
 export default function LocationsPage() {
   return (
     <>
-      <Topbar title="Lokasyonlar" subtitle="Merkez, maden ocakları ve şantiyeler · birimler ve sorumlular" />
+      <Topbar title="Lokasyonlar" subtitle="Merkez, taş ocakları ve şantiyeler · birimler ve sorumlular" />
       <main className="grid flex-1 gap-6 p-6 xl:grid-cols-[1fr_340px]">
         <Suspense fallback={<p className="text-sm text-muted">Yükleniyor…</p>}>
           <LocationGrid />

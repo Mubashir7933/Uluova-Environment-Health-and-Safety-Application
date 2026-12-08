@@ -10,17 +10,18 @@ export const engineerKpis: Kpi[] = [
 ];
 
 export const locations: Location[] = [
-  { id: "merkez", name: "Merkez Atölyeleri", type: "merkez", completionRate: 84, overdueActions: 3 },
-  { id: "ocak-a", name: "Maden Ocağı A", type: "maden_ocagi", completionRate: 68, overdueActions: 2 },
-  { id: "ocak-b", name: "Maden Ocağı B", type: "maden_ocagi", completionRate: 92, overdueActions: 1 },
-  { id: "santiye-a", name: "Şantiye A", type: "santiye", completionRate: 76, overdueActions: 2 },
+  { id: "ynk", name: "Yeniköy Merkez", type: "merkez", completionRate: 84, overdueActions: 3 },
+  { id: "ucp", name: "Üçpinar Taş Ocağı", type: "tas_ocagi", completionRate: 68, overdueActions: 2 },
+  { id: "cay", name: "Çayüstü Kırma Eleme Tesisi", type: "tas_ocagi", completionRate: 92, overdueActions: 1 },
+  { id: "ivr", name: "İvrindi Taş Ocağı", type: "tas_ocagi", completionRate: 76, overdueActions: 2 },
+  { id: "krm", name: "Karamanköy Taş Ocağı", type: "tas_ocagi", completionRate: 58, overdueActions: 3 },
 ];
 
 export const awaitingVerification: Observation[] = [
   {
     id: "EHS-2026-0048",
     title: "Hidrolik yağ sızıntısı",
-    location: "Merkez",
+    location: "Yeniköy Merkez",
     department: "Makine Atölyesi",
     risk: "yuksek",
     status: "onay_bekliyor",
@@ -30,7 +31,7 @@ export const awaitingVerification: Observation[] = [
   {
     id: "EHS-2026-0046",
     title: "Atık yağ depolama uygunsuzluğu",
-    location: "Merkez",
+    location: "Yeniköy Merkez",
     department: "Yağhane",
     risk: "orta",
     status: "onay_bekliyor",
@@ -40,7 +41,7 @@ export const awaitingVerification: Observation[] = [
   {
     id: "EHS-2026-0045",
     title: "Toz kontrol sistemi arızası",
-    location: "Maden Ocağı A",
+    location: "Çayüstü Kırma Eleme Tesisi",
     department: "Kırma Eleme Tesisi",
     risk: "yuksek",
     status: "onay_bekliyor",
@@ -53,7 +54,7 @@ export const recentObservations: Observation[] = [
   {
     id: "EHS-2026-0052",
     title: "Elektrik kablosu izolasyon hasarı",
-    location: "Merkez",
+    location: "Yeniköy Merkez",
     department: "Elektrik Atölyesi",
     risk: "kritik",
     status: "yeni",
@@ -62,7 +63,7 @@ export const recentObservations: Observation[] = [
   {
     id: "EHS-2026-0051",
     title: "Aşırı toz emisyonu",
-    location: "Maden Ocağı A",
+    location: "İvrindi Taş Ocağı",
     department: "Yükleme Alanı",
     risk: "yuksek",
     status: "islemde",
@@ -71,7 +72,7 @@ export const recentObservations: Observation[] = [
   {
     id: "EHS-2026-0050",
     title: "Eksik yangın söndürücü",
-    location: "Merkez",
+    location: "Yeniköy Merkez",
     department: "Boyahane",
     risk: "orta",
     status: "kapatildi",

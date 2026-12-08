@@ -4,7 +4,7 @@ import type { LocationType, RoleKey } from "@/generated/prisma/enums";
 export const locationTypeLabel: Record<LocationType, string> = {
   OFIS: "Genel Müdürlük",
   MERKEZ: "Merkez",
-  MADEN_OCAGI: "Maden Ocağı",
+  TAS_OCAGI: "Taş Ocağı",
   SANTIYE: "Şantiye",
 };
 

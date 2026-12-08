@@ -6,17 +6,24 @@ import { PrismaClient, type LocationType, type RoleKey } from "../src/generated/
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 
+const QUARRY_UNITS = ["Delme Patlatma", "Kırma Eleme Tesisi", "Atölye", "Yükleme Alanı", "Yakıt Alanı"];
+
 const locations: { code: string; name: string; type: LocationType; city?: string; departments: string[] }[] = [
   { code: "GM", name: "Genel Müdürlük", type: "OFIS", city: "Ankara", departments: ["Yönetim", "Çevre ve İSG Birimi", "İnsan Kaynakları"] },
+  // Main center with the central workshops (Atölyeler).
   {
-    code: "MRK",
-    name: "Merkez Atölyeleri",
+    code: "YNK",
+    name: "Yeniköy Merkez",
     type: "MERKEZ",
-    city: "Ankara",
     departments: ["Makine Atölyesi", "Elektrik Atölyesi", "Depo", "Yağhane", "Boyahane", "Araç Yıkama"],
   },
-  { code: "OCK-A", name: "Maden Ocağı A", type: "MADEN_OCAGI", departments: ["Kırma Eleme Tesisi", "Atölye", "Yükleme Alanı", "Yakıt Alanı", "Delme Patlatma"] },
-  { code: "OCK-B", name: "Maden Ocağı B", type: "MADEN_OCAGI", departments: ["Kırma Eleme Tesisi", "Atölye", "Yükleme Alanı"] },
+  // Quarries and crushing plant. Site names are real; their unit lists are a typical
+  // starting set — adjust in the Lokasyonlar page or here once confirmed by each site.
+  { code: "UCP", name: "Üçpinar Taş Ocağı", type: "TAS_OCAGI", departments: QUARRY_UNITS },
+  { code: "CAY", name: "Çayüstü Kırma Eleme Tesisi", type: "TAS_OCAGI", departments: ["Kırma Eleme Tesisi", "Stok Sahası", "Atölye", "Yükleme Alanı"] },
+  { code: "IVR", name: "İvrindi Taş Ocağı", type: "TAS_OCAGI", departments: QUARRY_UNITS },
+  { code: "KRM", name: "Karamanköy Taş Ocağı", type: "TAS_OCAGI", departments: QUARRY_UNITS },
+  // Placeholder construction project until real project names are provided.
   { code: "STY-A", name: "Şantiye A", type: "SANTIYE", departments: ["Toprak İşleri", "Beton İşleri", "Köprü İmalatı", "Şantiye Lojistiği"] },
 ];
 
@@ -27,11 +34,13 @@ const people: Person[] = [
   { fullName: "Kemal Aydın", email: "kemal.aydin@uluova.example", role: "GENEL_MUDUR", title: "Genel Müdür", at: [{ loc: "GM", dept: "Yönetim", primary: true }] },
   { fullName: "Elif Demir", email: "elif.demir@uluova.example", role: "CEVRE_MUHENDISI", title: "Çevre Mühendisi", at: [{ loc: "GM", dept: "Çevre ve İSG Birimi", primary: true }] },
   { fullName: "Murat Kaya", email: "murat.kaya@uluova.example", role: "ISG_UZMANI", title: "İş Güvenliği Uzmanı", at: [{ loc: "GM", dept: "Çevre ve İSG Birimi", primary: true }] },
-  { fullName: "Hakan Yıldız", email: "hakan.yildiz@uluova.example", role: "MAKINE_IKMAL_SEFI", title: "Makine İkmal Şefi", at: [{ loc: "MRK", primary: true }] },
-  { fullName: "Serkan Öztürk", email: "serkan.ozturk@uluova.example", role: "ATOLYE_SEFI", title: "Makine Atölyesi Şefi", at: [{ loc: "MRK", dept: "Makine Atölyesi", primary: true }] },
-  { fullName: "Burak Şahin", email: "burak.sahin@uluova.example", role: "ATOLYE_SEFI", title: "Elektrik Atölyesi Şefi", at: [{ loc: "MRK", dept: "Elektrik Atölyesi", primary: true }] },
-  { fullName: "Ahmet Çelik", email: "ahmet.celik@uluova.example", role: "SANTIYE_SEFI", title: "Ocak Şefi", at: [{ loc: "OCK-A", primary: true }] },
-  { fullName: "Mehmet Arslan", email: "mehmet.arslan@uluova.example", role: "SANTIYE_SEFI", title: "Ocak Şefi", at: [{ loc: "OCK-B", primary: true }] },
+  { fullName: "Hakan Yıldız", email: "hakan.yildiz@uluova.example", role: "MAKINE_IKMAL_SEFI", title: "Makine İkmal Şefi", at: [{ loc: "YNK", primary: true }] },
+  { fullName: "Serkan Öztürk", email: "serkan.ozturk@uluova.example", role: "ATOLYE_SEFI", title: "Makine Atölyesi Şefi", at: [{ loc: "YNK", dept: "Makine Atölyesi", primary: true }] },
+  { fullName: "Burak Şahin", email: "burak.sahin@uluova.example", role: "ATOLYE_SEFI", title: "Elektrik Atölyesi Şefi", at: [{ loc: "YNK", dept: "Elektrik Atölyesi", primary: true }] },
+  { fullName: "Ahmet Çelik", email: "ahmet.celik@uluova.example", role: "SANTIYE_SEFI", title: "Ocak Şefi", at: [{ loc: "UCP", primary: true }] },
+  { fullName: "Mehmet Arslan", email: "mehmet.arslan@uluova.example", role: "SANTIYE_SEFI", title: "Tesis Şefi", at: [{ loc: "CAY", primary: true }] },
+  { fullName: "Osman Kurt", email: "osman.kurt@uluova.example", role: "SANTIYE_SEFI", title: "Ocak Şefi", at: [{ loc: "IVR", primary: true }] },
+  { fullName: "Yusuf Doğan", email: "yusuf.dogan@uluova.example", role: "SANTIYE_SEFI", title: "Ocak Şefi", at: [{ loc: "KRM", primary: true }] },
   { fullName: "Zeynep Koç", email: "zeynep.koc@uluova.example", role: "SANTIYE_SEFI", title: "Şantiye Şefi", at: [{ loc: "STY-A", primary: true }] },
   { fullName: "Emre Aksoy", email: "emre.aksoy@uluova.example", role: "SORUMLU_MUHENDIS", title: "Saha Mühendisi", at: [{ loc: "STY-A", dept: "Köprü İmalatı", primary: true }] },
 ];
