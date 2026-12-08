@@ -28,6 +28,9 @@ interface NavItem {
   chunk: number;
 }
 
+/** Modules from chunks up to this one are live; later ones show as "Yakında". */
+const CURRENT_CHUNK = 2;
+
 const groups: { title: string; items: NavItem[] }[] = [
   {
     title: "Genel",
@@ -36,21 +39,21 @@ const groups: { title: string; items: NavItem[] }[] = [
   {
     title: "Bildirim & Faaliyet",
     items: [
-      { href: "/bildirimler", label: "Saha Gözlemleri", icon: AlertTriangle, chunk: 3 },
-      { href: "/olaylar", label: "Olaylar & Ramak Kala", icon: FileWarning, chunk: 6 },
-      { href: "/dof", label: "Düzeltici Faaliyetler", icon: ListChecks, chunk: 4 },
-      { href: "/denetimler", label: "Saha Denetimleri", icon: ClipboardCheck, chunk: 6 },
+      { href: "/bildirimler", label: "Saha Gözlemleri", icon: AlertTriangle, chunk: 4 },
+      { href: "/olaylar", label: "Olaylar & Ramak Kala", icon: FileWarning, chunk: 8 },
+      { href: "/dof", label: "Düzeltici Faaliyetler", icon: ListChecks, chunk: 5 },
+      { href: "/denetimler", label: "Saha Denetimleri", icon: ClipboardCheck, chunk: 8 },
     ],
   },
   {
     title: "Yönetim",
     items: [
-      { href: "/risk", label: "Risk Değerlendirmesi", icon: ShieldCheck, chunk: 6 },
-      { href: "/cevre", label: "Çevre Yönetimi", icon: Leaf, chunk: 6 },
-      { href: "/makine", label: "Makine Güvenliği", icon: Truck, chunk: 7 },
-      { href: "/calisma-izni", label: "Çalışma İzinleri", icon: Wrench, chunk: 7 },
-      { href: "/egitim", label: "Eğitim", icon: GraduationCap, chunk: 7 },
-      { href: "/raporlar", label: "Raporlar", icon: BarChart3, chunk: 8 },
+      { href: "/risk", label: "Risk Değerlendirmesi", icon: ShieldCheck, chunk: 8 },
+      { href: "/cevre", label: "Çevre Yönetimi", icon: Leaf, chunk: 8 },
+      { href: "/makine", label: "Makine Güvenliği", icon: Truck, chunk: 9 },
+      { href: "/calisma-izni", label: "Çalışma İzinleri", icon: Wrench, chunk: 9 },
+      { href: "/egitim", label: "Eğitim", icon: GraduationCap, chunk: 9 },
+      { href: "/raporlar", label: "Raporlar", icon: BarChart3, chunk: 9 },
     ],
   },
   {
@@ -58,7 +61,7 @@ const groups: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/lokasyonlar", label: "Lokasyonlar", icon: MapPin, chunk: 2 },
       { href: "/personel", label: "Personel", icon: Users, chunk: 2 },
-      { href: "/ayarlar", label: "Ayarlar", icon: Cog, chunk: 2 },
+      { href: "/ayarlar", label: "Ayarlar", icon: Cog, chunk: 3 },
     ],
   },
 ];
@@ -84,8 +87,8 @@ export function Sidebar() {
             <p className="px-2 pb-1.5 text-[10px] uppercase tracking-wider text-faint">{g.title}</p>
             <ul className="space-y-0.5">
               {g.items.map(({ href, label, icon: Icon, chunk }) => {
-                const active = pathname === href;
-                const ready = chunk === 1;
+                const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+                const ready = chunk <= CURRENT_CHUNK;
                 return (
                   <li key={href}>
                     <Link

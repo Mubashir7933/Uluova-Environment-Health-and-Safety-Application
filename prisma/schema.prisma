@@ -1,0 +1,103 @@
+// ULUOVA EHS — database schema (Chunk 2: organisation & personnel).
+// Observation / CorrectiveAction tables arrive in Chunks 4–5.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Top-level organisation. Only ULUOVA for now; kept so SÖZ GRUBU companies can be added later.
+model Company {
+  id          String     @id @default(cuid())
+  name        String
+  code        String     @unique
+  locations   Location[]
+  users       User[]
+  createdAt   DateTime   @default(now())
+}
+
+enum LocationType {
+  MERKEZ      // Main center (workshops)
+  MADEN_OCAGI // Quarry
+  SANTIYE     // Construction site / project
+  OFIS        // Head office / central management
+}
+
+/// A physical site: Merkez, a quarry or a construction project.
+model Location {
+  id          String         @id @default(cuid())
+  companyId   String
+  company     Company        @relation(fields: [companyId], references: [id])
+  name        String
+  code        String
+  type        LocationType
+  city        String?
+  isActive    Boolean        @default(true)
+  departments Department[]
+  assignments UserAssignment[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@unique([companyId, code])
+}
+
+/// A unit inside a location: Makine Atölyesi, Kırma Eleme Tesisi, Yükleme Alanı…
+model Department {
+  id          String           @id @default(cuid())
+  locationId  String
+  location    Location         @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  name        String
+  isActive    Boolean          @default(true)
+  assignments UserAssignment[]
+  createdAt   DateTime         @default(now())
+
+  @@unique([locationId, name])
+}
+
+/// System roles. Permissions per role are defined in code (src/lib/permissions.ts, Chunk 3).
+enum RoleKey {
+  ADMIN            // Sistem Yöneticisi
+  GENEL_MUDUR      // Genel Müdür
+  CEVRE_MUHENDISI  // Çevre Mühendisi
+  ISG_UZMANI       // İSG Uzmanı
+  SANTIYE_SEFI     // Şantiye Şefi
+  MAKINE_IKMAL_SEFI // Makine İkmal Şefi
+  ATOLYE_SEFI      // Atölye Şefi
+  SORUMLU_MUHENDIS // Sorumlu Mühendis
+  CALISAN          // Çalışan
+}
+
+model User {
+  id           String           @id @default(cuid())
+  companyId    String
+  company      Company          @relation(fields: [companyId], references: [id])
+  fullName     String
+  email        String           @unique
+  phone        String?
+  title        String?          // Unvan as shown in the UI
+  role         RoleKey
+  passwordHash String?          // set in Chunk 3 (auth)
+  isActive     Boolean          @default(true)
+  assignments  UserAssignment[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+/// Which locations/departments a user is responsible for. Drives data scoping and notification routing.
+/// departmentId null = responsible for the whole location.
+model UserAssignment {
+  id           String      @id @default(cuid())
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  locationId   String
+  location     Location    @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  isPrimary    Boolean     @default(false)
+
+  @@unique([userId, locationId, departmentId])
+}
