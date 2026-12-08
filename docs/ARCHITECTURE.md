@@ -31,8 +31,8 @@ Key rule from the requirements: **Çözüldü ≠ Kapatıldı**. The responsible
 
 ```
 ULUOVA İNŞAAT A.Ş.
-├── Merkez (Main Center): Makine Atölyesi, Elektrik Atölyesi, Depo, Yağhane, Boyahane, Araç Yıkama
-├── Maden Ocakları (Quarries): Ocak A, Ocak B, … → Kırma Eleme, Atölye, Yükleme Alanı, Yakıt Alanı
+├── Yeniköy Merkez (Main Center): Makine Atölyesi, Elektrik Atölyesi, Depo, Yağhane, Boyahane, Araç Yıkama
+├── Taş Ocakları: Üçpinar, İvrindi, Karamanköy + Çayüstü Kırma Eleme Tesisi → Delme Patlatma, Kırma Eleme, Atölye, Yükleme Alanı, Yakıt Alanı
 └── Şantiyeler (Construction Projects): Proje A, Proje B, …
 ```
 

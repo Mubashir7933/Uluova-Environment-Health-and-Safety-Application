@@ -22,7 +22,7 @@ model Company {
 
 enum LocationType {
   MERKEZ      // Main center (workshops)
-  MADEN_OCAGI // Quarry
+  TAS_OCAGI   // Taş ocağı / kırma eleme tesisi (quarry)
   SANTIYE     // Construction site / project
   OFIS        // Head office / central management
 }

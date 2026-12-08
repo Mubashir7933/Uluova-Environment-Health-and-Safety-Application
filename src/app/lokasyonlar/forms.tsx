@@ -13,7 +13,7 @@ export function AddLocationForm() {
   return (
     <form action={action} className="space-y-3" noValidate>
       <Field label="Lokasyon adı" name="name" error={e.name}>
-        <Input name="name" error={e.name} placeholder="ör. Maden Ocağı C" />
+        <Input name="name" error={e.name} placeholder="ör. Yeni Taş Ocağı" />
       </Field>
       <div className="grid grid-cols-2 gap-3">
         <Field label="Kod" name="code" error={e.code}>

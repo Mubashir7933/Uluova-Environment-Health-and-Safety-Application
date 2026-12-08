@@ -14,7 +14,7 @@ export type ActionStatus =
   | "revizyon" // Revizyon Gerekli — sent back
   | "kapatildi"; // Kapatıldı — verified and closed
 
-export type LocationType = "merkez" | "maden_ocagi" | "santiye";
+export type LocationType = "merkez" | "tas_ocagi" | "santiye";
 
 export interface Location {
   id: string;

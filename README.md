@@ -41,7 +41,7 @@ Open http://localhost:3000.
 ## Chunk 2 — database & organisation
 
 - PostgreSQL + Prisma 7 (`prisma/schema.prisma`): Company, Location, Department, User, UserAssignment
-- Seed: Genel Müdürlük, Merkez Atölyeleri (6 workshops), Maden Ocağı A/B, Şantiye A, 11 sample people (fictional names)
+- Seed: Genel Müdürlük, Yeniköy Merkez (6 workshops), Üçpinar / İvrindi / Karamanköy Taş Ocakları, Çayüstü Kırma Eleme Tesisi, Şantiye A (placeholder), 13 sample people (fictional names)
 - **Lokasyonlar** page: every location with its departments and responsible chief; add a location or department
 - **Personel** page: staff with role and area of responsibility; add a person
 
